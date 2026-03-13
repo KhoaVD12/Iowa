@@ -7,7 +7,7 @@ replicaCount: 1
 
 image:
   repository: docker.io/thienngo03/iowa  # Update this to your registry
-  tag: 1.1
+  tag: "2.1"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
@@ -47,7 +47,7 @@ ingress:
   enabled: true
   className: "nginx"
   annotations:
-    cert-manager.io/cluster-issuer: "letsencrypt-staging"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
     nginx.ingress.kubernetes.io/ssl-redirect: "false"
   hosts:
     - host: viet-iowa.cmt8.sohan.cloud
@@ -125,6 +125,8 @@ config:
     port: "9042"
     keyspace: "subscriptions"
     dataCenter: "datacenter1"
+    username: "cassandra"
+    password: "cassandra"
 
   # SQL Server - IowaDb Configuration
   iowaDb:
